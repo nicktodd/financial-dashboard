@@ -1,0 +1,49 @@
+<div class="stock-list-container">
+  <mat-table [dataSource]="stocks$" class="stock-table">
+    <!-- Symbol Column -->
+    <ng-container matColumnDef="symbol">
+      <mat-header-cell *matHeaderCellDef>Symbol</mat-header-cell>
+      <mat-cell *matCellDef="let stock">
+        <strong>{{ stock.symbol }}</strong>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef>Company</mat-header-cell>
+      <mat-cell *matCellDef="let stock">
+        <span class="company-name">{{ stock.name }}</span>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Price Column -->
+    <ng-container matColumnDef="price">
+      <mat-header-cell *matHeaderCellDef>Price</mat-header-cell>
+      <mat-cell *matCellDef="let stock">
+        <span class="price">${{ stock.currentPrice | number:'1.2-2' }}</span>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Change Column -->
+    <ng-container matColumnDef="change">
+      <mat-header-cell *matHeaderCellDef>Change</mat-header-cell>
+      <mat-cell *matCellDef="let stock">
+        <span [class]="'change ' + (stock.change >= 0 ? 'positive' : 'negative')">
+          {{ stock.change >= 0 ? '+' : '' }}{{ stock.change | number:'1.2-2' }}
+          ({{ stock.changePercent | number:'1.2-2' }}%)
+        </span>
+      </mat-cell>
+    </ng-container>
+
+    <!-- Volume Column -->
+    <ng-container matColumnDef="volume">
+      <mat-header-cell *matHeaderCellDef>Volume</mat-header-cell>
+      <mat-cell *matCellDef="let stock">
+        <span class="volume">{{ formatNumber(stock.volume) }}</span>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;" class="stock-row"></mat-row>
+  </mat-table>
+</div>

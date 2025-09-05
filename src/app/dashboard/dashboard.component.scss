@@ -1,0 +1,111 @@
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.summary-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  
+  mat-card-title {
+    color: white;
+  }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.holding-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.holding-info {
+  h3 {
+    margin: 0 0 4px 0;
+    font-weight: 600;
+  }
+  
+  p {
+    margin: 2px 0;
+    color: #666;
+    font-size: 14px;
+  }
+}
+
+.holding-value {
+  text-align: right;
+  
+  .current-value {
+    font-weight: 600;
+    font-size: 16px;
+    margin: 0 0 4px 0;
+  }
+  
+  .gain {
+    color: #4caf50;
+  }
+  
+  .loss {
+    color: #f44336;
+  }
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.transaction-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  
+  .symbol {
+    font-weight: 600;
+    min-width: 60px;
+  }
+  
+  .type-buy {
+    color: #4caf50;
+    font-weight: 500;
+    min-width: 40px;
+  }
+  
+  .type-sell {
+    color: #f44336;
+    font-weight: 500;
+    min-width: 40px;
+  }
+}
+
+.transaction-date {
+  color: #666;
+  font-size: 14px;
+}
+
+mat-card {
+  margin-bottom: 0;
+}
